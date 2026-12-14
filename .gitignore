@@ -1,0 +1,11 @@
+.venv/
+node_modules/
+frontend/.next/
+__pycache__/
+.pytest_cache/
+*.pyc
+checkpoints/*.pt
+data/*.npz
+logs/
+
+.cache/

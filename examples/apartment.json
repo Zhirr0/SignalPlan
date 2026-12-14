@@ -1,0 +1,148 @@
+{
+  "name": "The Courtyard Apartment",
+  "width": 14,
+  "height": 10,
+  "boundary": [
+    [
+      0,
+      0
+    ],
+    [
+      14,
+      0
+    ],
+    [
+      14,
+      10
+    ],
+    [
+      0,
+      10
+    ]
+  ],
+  "walls": [
+    {
+      "a": [
+        6,
+        0
+      ],
+      "b": [
+        6,
+        3.4
+      ],
+      "material": "brick",
+      "thickness": 0.15
+    },
+    {
+      "a": [
+        6,
+        4.4
+      ],
+      "b": [
+        6,
+        10
+      ],
+      "material": "brick",
+      "thickness": 0.15
+    },
+    {
+      "a": [
+        0,
+        4
+      ],
+      "b": [
+        5.5,
+        4
+      ],
+      "material": "brick",
+      "thickness": 0.15
+    },
+    {
+      "a": [
+        6.5,
+        4
+      ],
+      "b": [
+        14,
+        4
+      ],
+      "material": "concrete",
+      "thickness": 0.2
+    },
+    {
+      "a": [
+        0,
+        7
+      ],
+      "b": [
+        3.4,
+        7
+      ],
+      "material": "brick",
+      "thickness": 0.15
+    },
+    {
+      "a": [
+        4.4,
+        7
+      ],
+      "b": [
+        6,
+        7
+      ],
+      "material": "brick",
+      "thickness": 0.15
+    },
+    {
+      "a": [
+        10,
+        4
+      ],
+      "b": [
+        10,
+        6
+      ],
+      "material": "wood",
+      "thickness": 0.1
+    },
+    {
+      "a": [
+        10,
+        7
+      ],
+      "b": [
+        10,
+        10
+      ],
+      "material": "wood",
+      "thickness": 0.1
+    }
+  ],
+  "router": [
+    1.2,
+    8.6
+  ],
+  "priority": [
+    [
+      6.2,
+      0.2
+    ],
+    [
+      13.8,
+      0.2
+    ],
+    [
+      13.8,
+      3.8
+    ],
+    [
+      6.2,
+      3.8
+    ]
+  ],
+  "frequency": 5,
+  "tx_power": 20,
+  "gain": 3,
+  "size": 32,
+  "method": "physics"
+}
