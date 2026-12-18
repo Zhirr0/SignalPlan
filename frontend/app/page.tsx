@@ -25,10 +25,25 @@ export default function Home(){
  function point(e:React.MouseEvent<SVGSVGElement>){if(busy)return;const r=svg.current!.getBoundingClientRect();const p=[Math.round((e.clientX-r.left)/r.width*plan.width*10)/10,Math.round((e.clientY-r.top)/r.height*plan.height*10)/10];if(mode==="router"){edit({router:p})}else if(start&&mode==="exclude"){
  const [x,y]=start;if(x!==p[0]&&y!==p[1])edit({excluded:[...(plan.excluded||[]),[start,[p[0],y],p,[x,p[1]]]]});setStart(null)
  }else if(start){if(Math.hypot(p[0]-start[0],p[1]-start[1])>.1)edit({walls:[...plan.walls,{a:start,b:p,material,thickness:material==="concrete"?.2:.15}]});setStart(null)}else setStart(p)}
- async function optimize(){
+ const [surveyPriority,setSurveyPriority]=useState("");
+ const [radioAdjustment,setRadioAdjustment]=useState(false);
+ async function optimize(file?:File,geometry=false){
  setBusy(true);setError("");const snapshot=plan
  try{
- const result=await call(ai?"recommend":"optimize",{...snapshot,router:null})
+ const payload={...snapshot,router:null}
+ let result
+ if(file){
+   const [header,...lines]=(await file.text()).trim().split(/\r?\n/)
+   if(header.trim().toLowerCase()!=="x,y,r1,r2,r3,r4")throw Error("Survey header must be x,y,r1,r2,r3,r4")
+   const samples=lines.map((line,i)=>{
+     const values=line.split(",").map(s=>s.trim())
+     if(values.length!==6||values.some(v=>!v||!Number.isFinite(Number(v))))throw Error("Check survey row "+(i+2))
+     return values.map(Number)
+   })
+   result=await call("survey",{plan:payload,samples,priority_receiver:surveyPriority?Number(surveyPriority):null})
+ }else{
+   result=await call(geometry?"experimental/plan?radio="+radioAdjustment:ai?"recommend":"optimize",payload)
+ }
  if(currentPlan.current!==snapshot)return
  setChoices(result.results);setBefore(prediction?.stats||null)
  setRuntime(result.source+" · "+result.candidates+" available spots · "+result.seconds+"s")
@@ -65,8 +80,19 @@ export default function Home(){
  <label>Frequency band</label><div className="bands">{[2.4,5,6].map(f=><button className={plan.frequency===f?"chosen":""} key={f} onClick={()=>edit({frequency:f})}>{f} GHz</button>)}</div>
  <label>Transmit power <b>{plan.tx_power} dBm</b></label><input aria-label="Transmit power" type="range" min="10" max="30" value={plan.tx_power} onChange={e=>edit({tx_power:+e.target.value})}/>
  <label>Antenna gain <b>{plan.gain} dBi</b></label><input aria-label="Antenna gain" type="range" min="0" max="10" value={plan.gain} onChange={e=>edit({gain:+e.target.value})}/>
- <button className="optimize" disabled={busy||!connected} onClick={optimize}>{busy?"Testing positions…":ai?"Recommend router location":"Run physics search"}</button></fieldset>
+ <button className="optimize" disabled={busy||!connected} onClick={()=>optimize()}>{busy?"Testing positions…":ai?"Recommend router location":"Run physics search"}</button>
+ <details><summary>Experimental placement</summary>
+ <label><input type="checkbox" checked={radioAdjustment} onChange={e=>{setRadioAdjustment(e.target.checked);setChoices([])}}/> Adjust for band, power and gain</label>
+ <button className="optimize" disabled={busy||!connected} onClick={()=>optimize(undefined,true)}>Try experimental geometry AI</button>
+ <small>Uses distances and wall crossings. Radio adjustments are estimates. Wall materials are ignored.</small>
+ </details>
+ <details><summary>Compare measured locations</summary>
+ <p className="aside-note">Use a CSV with columns x,y,r1,r2,r3,r4. Repeat each router position in metres with signal readings from the same four receivers. The map remains a physics estimate.</p>
+ <label>Survey priority<select value={surveyPriority} onChange={e=>{setSurveyPriority(e.target.value);setChoices([])}}>
+ <option value="">All receivers</option>{[1,2,3,4].map(n=><option key={n} value={n}>Receiver {n}</option>)}</select></label>
+ <label className="filebutton">Rank survey CSV<input type="file" accept=".csv" onChange={e=>{const f=e.target.files?.[0];e.target.value="";if(f)void optimize(f)}}/></label>
+ </details></fieldset>
  <div className="results"><span className="eyebrow">THE CURRENT PICTURE</span><div className="coverage">{stats?Math.round(stats.coverage):"—"}<small>%</small></div><p>of your home above −67 dBm</p><div className="bar"><i style={{width:`${stats?.coverage||0}%`}}/></div><div className="statgrid"><div><b>{stats?Math.round(stats.mean_rssi):"—"} <small>dBm</small></b><span>Average signal</span></div><div><b>{stats?Math.round(stats.dead_zones):"—"}<small>%</small></b><span>Dead-zone area</span></div></div><div className="priority"><div><b>{plan.priority.length?"Priority area enabled":"Whole-home coverage"}</b><p>{plan.priority.length?"The outlined area receives 30% of the placement score.":"All rooms have equal weight per square metre."}</p></div></div></div>
- {choices.length>0&&<div className="recommendations"><h3>{ai?"AI recommendations":"Physics recommendations"}</h3><p>{runtime}</p>{choices.map((r,i)=><button key={i} onClick={()=>setPlan(p=>({...p,router:r.router}))}><span className="rank">{i+1}</span><span><b>{r.router.map(v=>v.toFixed(1)).join(", ")} m</b><small>{i===0?"Recommended":"Alternative"}</small></span><span>↗</span></button>)}{before&&<p>Original coverage {before.coverage}%. Map values use the physics estimate.</p>}</div>}
+ {choices.length>0&&<div className="recommendations"><h3>{runtime.startsWith("Measured")?"Survey recommendations":runtime.startsWith("Experimental")||ai?"AI recommendations":"Physics recommendations"}</h3><p>{runtime}</p>{choices.map((r,i)=><button key={i} onClick={()=>setPlan(p=>({...p,router:r.router}))}><span className="rank">{i+1}</span><span><b>{r.router.map(v=>v.toFixed(1)).join(", ")} m</b><small>{i===0?"Recommended":"Alternative"}</small></span><span>↗</span></button>)}{before&&<p>Original coverage {before.coverage}%. Map values use the physics estimate.</p>}</div>}
  <div className="aside-note"><b>A small experiment in better placement.</b><p>These are simulated signal estimates. Real walls, interference and receivers can change the result.</p></div></aside></div></main>
 }

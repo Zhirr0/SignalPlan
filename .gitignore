@@ -6,6 +6,9 @@ __pycache__/
 *.pyc
 checkpoints/*.pt
 data/*.npz
+# Raw datasets, extracted measurements and prepared training files stay local.
+data/**
 logs/
 
 .cache/
+*.tsbuildinfo

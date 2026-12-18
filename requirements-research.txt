@@ -1,0 +1,5 @@
+# Optional source-inspection tools; separate from the application runtime.
+h5py==3.16.0
+openpyxl==3.1.5
+scipy==1.18.1
+lightgbm==4.6.0

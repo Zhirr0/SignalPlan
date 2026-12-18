@@ -1,0 +1,767 @@
+{
+  "schema": "signalplan-dataset-research-v1",
+  "verified_on": "2026-12-17",
+  "model_version": "placement-11x32-v1",
+  "training_started": false,
+  "placement_training_ready": false,
+  "source_commit": "9becfa1b7614706630c70413af97d04297547adf",
+  "measured_primary": [
+    {
+      "id": "sit-pointcloud-rssi",
+      "url": "https://zenodo.org/records/20411480",
+      "paper": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13279763/",
+      "license": "CC-BY-4.0; verified Zenodo metadata",
+      "nature": "measured Wi-Fi plus geometry; compiled-label reconciliation pending",
+      "role": "relocated-AP calibration and restricted-candidate validation",
+      "acquired": "archive and record metadata",
+      "frequency": "2.4 GHz band; raw fields 2417/2457/2462 MHz",
+      "tx_power": "20 dBm reported; confirm power definition",
+      "gain_dbi": null,
+      "training_ready": false
+    },
+    {
+      "id": "wifi-rtt-rss",
+      "url": "https://zenodo.org/records/11558192",
+      "code": "https://github.com/Fx386483710/WiFi-RTT-RSS-dataset",
+      "license": "CC-BY-4.0; verified Zenodo metadata",
+      "nature": "measured RSS and RTT",
+      "role": "repeated-observation calibration and spatial validation",
+      "acquired": "office/apartment train/test CSVs via author GitHub; official zip not acquired",
+      "frequency": null,
+      "tx_power_dbm": null,
+      "gain_dbi": null,
+      "training_ready": false
+    },
+    {
+      "id": "mendeley-5ghz",
+      "url": "https://data.mendeley.com/datasets/6x9xnbn6yr/1",
+      "doi": "10.17632/6x9xnbn6yr.1",
+      "license": "CC-BY-4.0; publisher page",
+      "nature": "measured Wi-Fi RSS",
+      "role": "5 GHz calibration and two-existing-AP comparison",
+      "acquired": "two hash-verified XLSX files and README; source analysis script hash check rejected",
+      "frequency": "5 GHz band; exact channel unverified",
+      "tx_power_dbm": null,
+      "gain_dbi": null,
+      "training_ready": false
+    }
+  ],
+  "additional_candidates": [
+    {
+      "id": "coverage-cs-kau",
+      "url": "https://zenodo.org/records/22681162",
+      "nature": "measured",
+      "license": "CC-BY-4.0 verified Zenodo metadata",
+      "acquired": "auxiliary maps only; 312261504-byte measurements archive not downloaded",
+      "role": "secondary validation candidate",
+      "training_ready": false
+    },
+    {
+      "id": "caez-wifi",
+      "url": "https://iip.ethz.ch/datasets/caez.html",
+      "nature": "measured CSI",
+      "license": "CAEZ Dataset License v1.0; original-data redistribution prohibited",
+      "acquired": false,
+      "role": "optional calibration/temporal validation after absolute-power verification",
+      "training_ready": false
+    },
+    {
+      "id": "uci-channel-480",
+      "url": "https://archive.ics.uci.edu/dataset/480/2%2B4%2Bghz%2Bindoor%2Bchannel%2Bmeasurements",
+      "nature": "measured S21",
+      "license": "CC-BY-4.0 publisher page",
+      "acquired": false,
+      "role": "propagation reference; no direct placement labels",
+      "training_ready": false
+    },
+    {
+      "id": "u6g-wise",
+      "url": "https://doi.org/10.57760/sciencedb.01a31",
+      "nature": "measured CSI according to research-lab catalogue; primary inaccessible",
+      "license": null,
+      "acquired": false,
+      "role": "unverified upper-6-GHz research lead",
+      "training_ready": false
+    },
+    {
+      "id": "wiinsim",
+      "url": "https://www.qualcomm.com/developer/software/wireless-indoor-simulations-dataset",
+      "nature": "simulated",
+      "license": "dataset terms need verification separately from BSD-licensed loader",
+      "acquired": false,
+      "role": "geometry/teacher pretraining candidate; 3.5 GHz mismatch",
+      "training_ready": false
+    },
+    {
+      "id": "indoor-radiomap-challenge",
+      "url": "https://indoorradiomapchallenge.github.io/dataset.html",
+      "nature": "simulated",
+      "license": "exact release terms unverified; do not infer from challenge visibility",
+      "acquired": false,
+      "role": "geometry/teacher research; frequencies/material encoding mismatch",
+      "training_ready": false
+    },
+    {
+      "id": "3dirm3200",
+      "url": "https://github.com/lighttime2023/3DiRM3200",
+      "nature": "simulated",
+      "license": null,
+      "acquired": false,
+      "role": "further archive audit required",
+      "training_ready": false
+    },
+    {
+      "id": "radiomapseer",
+      "url": "https://radiomapseer.github.io/",
+      "nature": "simulated urban outdoor",
+      "acquired": false,
+      "role": "not primary indoor training data",
+      "training_ready": false
+    },
+    {
+      "id": "ujiindoorloc",
+      "url": "https://archive.ics.uci.edu/dataset/310/ujiindoorloc",
+      "nature": "measured fingerprints",
+      "acquired": false,
+      "role": "task mismatch without verified AP and geometry metadata",
+      "training_ready": false
+    },
+    {
+      "id": "nerf2",
+      "url": "https://github.com/XPengZhao/NeRF2",
+      "nature": "BLE/CSI/RFID tasks",
+      "acquired": false,
+      "role": "not priority Wi-Fi placement supervision",
+      "training_ready": false
+    }
+  ],
+  "local_files": [
+    {
+      "path": "data/research/rtt-github/rtt-office.csv",
+      "url": "https://raw.githubusercontent.com/Fx386483710/WiFi-RTT-RSS-dataset/9becfa1b7614706630c70413af97d04297547adf/dataset/database_office_train.csv",
+      "bytes": 192884,
+      "sha256": "27e1bf4eb1fb99a5655ebc7689df39d3514c223c8b0d12192db3e895685aed61",
+      "verification": "GitHub blob SHA-1 matched retrieved source tree",
+      "published_checksum": "git-blob-sha1:60069308fa8d103e19337a109d6e1ff24ae982e4"
+    },
+    {
+      "path": "data/research/rtt-github/rtt-office-test.csv",
+      "url": "https://raw.githubusercontent.com/Fx386483710/WiFi-RTT-RSS-dataset/9becfa1b7614706630c70413af97d04297547adf/dataset/database_office_test.csv",
+      "bytes": 61120,
+      "sha256": "6f21472c25d53b7e13470197aa35dade47d1cedb932dea6ec9a0cb56b23a0eef",
+      "verification": "GitHub blob SHA-1 matched retrieved source tree",
+      "published_checksum": "git-blob-sha1:926582a21e90f25dc4bd241237bdccb9503c5aad"
+    },
+    {
+      "path": "data/research/rtt-github/rtt-apartment.csv",
+      "url": "https://raw.githubusercontent.com/Fx386483710/WiFi-RTT-RSS-dataset/9becfa1b7614706630c70413af97d04297547adf/dataset/database_apartment_train.csv",
+      "bytes": 692489,
+      "sha256": "7319414fbb6aea66c27d06df6638c0eaceca7eabe84591103444140da644d63a",
+      "verification": "GitHub blob SHA-1 matched retrieved source tree",
+      "published_checksum": "git-blob-sha1:d44e5fcb95660fddbd1f1a990c6a495542e99090"
+    },
+    {
+      "path": "data/research/rtt-github/rtt-apartment-test.csv",
+      "url": "https://raw.githubusercontent.com/Fx386483710/WiFi-RTT-RSS-dataset/9becfa1b7614706630c70413af97d04297547adf/dataset/database_apartment_test.csv",
+      "bytes": 246789,
+      "sha256": "ade355c12d3c4abed8446c75bd5f67e41cd393a8cb318d74b5ff87b0a4dcaec2",
+      "verification": "GitHub blob SHA-1 matched retrieved source tree",
+      "published_checksum": "git-blob-sha1:0ef27748661bf428f9830e6095bb8f6c258d9260"
+    },
+    {
+      "path": "data/research/rtt-github/AP_coords.txt",
+      "url": "https://raw.githubusercontent.com/Fx386483710/WiFi-RTT-RSS-dataset/9becfa1b7614706630c70413af97d04297547adf/dataset/Floor%2Boffice%2Bapartment_AP_coords.txt",
+      "bytes": 252,
+      "sha256": "2b025c8fa1c1c966d8c3b09209f29c8c1de6369b3a172ca2515a2515473b4e47",
+      "verification": "source downloaded; local SHA-256 recorded"
+    },
+    {
+      "path": "data/research/zenodo-indoor/pcd_rssi_toolbox.zip",
+      "url": "https://zenodo.org/api/records/20411480/files/pcd_rssi_toolbox.zip/content",
+      "bytes": 10785866,
+      "sha256": "ed4d4c6ce7d595ed4983c1c881249efd1440aa1c18ac934cf75d2b24b3413c4c",
+      "verification": "publisher MD5 matched",
+      "published_checksum": "md5:1c0051fc9ade3639db9396ab1ab72794"
+    },
+    {
+      "path": "data/research/zenodo-coverage/Auxiliary_files.zip",
+      "url": "https://zenodo.org/api/records/22681162/files/Auxiliary_files.zip/content",
+      "bytes": 5234400,
+      "sha256": "06e31fbe87cfd81a43a9aab1e951eb357c3a409761e640f11a7dfa7c51db3fc7",
+      "verification": "publisher MD5 matched",
+      "published_checksum": "md5:1025093f8537f2277d475a44351e8744"
+    },
+    {
+      "path": "data/research/mendeley-5ghz/Final-ap-1 dataset.xlsx",
+      "url": "https://data.mendeley.com/public-files/datasets/6x9xnbn6yr/files/24b48460-ff76-40e1-b4dc-bd545a5b6025/file_downloaded",
+      "bytes": 46468,
+      "sha256": "058a1fea365dc542b13293e6e6c738bd2e77be0a614f718de01d9c0e4e41bae8",
+      "verification": "publisher SHA-256 matched",
+      "published_checksum": "sha256:058a1fea365dc542b13293e6e6c738bd2e77be0a614f718de01d9c0e4e41bae8"
+    },
+    {
+      "path": "data/research/mendeley-5ghz/Final-ap-2 dataset.xlsx",
+      "url": "https://data.mendeley.com/public-files/datasets/6x9xnbn6yr/files/c73343f9-37dd-4419-b787-fb87cdeb6276/file_downloaded",
+      "bytes": 51802,
+      "sha256": "48a4d9e5d14851deb3a68a94eeb0f6fb2836e1fe8223373582ae003b8229094a",
+      "verification": "publisher SHA-256 matched",
+      "published_checksum": "sha256:48a4d9e5d14851deb3a68a94eeb0f6fb2836e1fe8223373582ae003b8229094a"
+    },
+    {
+      "path": "data/research/mendeley-5ghz/readme_md.md",
+      "url": "https://data.mendeley.com/public-files/datasets/6x9xnbn6yr/files/d267819a-cb1a-4189-947d-842743ab2d4f/file_downloaded",
+      "bytes": 3565,
+      "sha256": "e0c6dff882d613e8cf70ed55905ab36ed9a902de1e646840a7abefd81769e3e2",
+      "verification": "publisher SHA-256 matched",
+      "published_checksum": "sha256:e0c6dff882d613e8cf70ed55905ab36ed9a902de1e646840a7abefd81769e3e2"
+    },
+    {
+      "path": "data/research/zenodo-indoor/record.json",
+      "url": "https://zenodo.org/api/records/20411480",
+      "bytes": 7362,
+      "sha256": "ce7aeaf235dd3739e661985b0872a1e81052ceaecf2601972aa8476982c3d9f7",
+      "verification": "retrieved metadata; local SHA-256 recorded"
+    },
+    {
+      "path": "data/research/mendeley-5ghz/files.json",
+      "url": "https://data.mendeley.com/public-api/datasets/6x9xnbn6yr/files?folder_id=root&version=1",
+      "bytes": 3472,
+      "sha256": "de96e3ee99d41aec3dd2125e6d9f11f9edbcfe7367654e348fd416caaf91a58e",
+      "verification": "retrieved metadata; local SHA-256 recorded"
+    }
+  ],
+  "reproduction": "scripts/inspect_training_sources.py; optional dependencies requirements-research.txt",
+  "observations": {
+    "wifi-rtt-rss": {
+      "files": [
+        {
+          "scene": "office",
+          "source_split": "train",
+          "raw_rows": 3360,
+          "receiver_points": 28,
+          "ap_columns": [
+            "AP1 RSS(dBm)",
+            "AP6 RSS(dBm)",
+            "AP7 RSS(dBm)"
+          ],
+          "x_range": [
+            -2.0,
+            4.0
+          ],
+          "y_range": [
+            -2.0,
+            4.0
+          ],
+          "nondetection_readings": 0,
+          "sha256": "27e1bf4eb1fb99a5655ebc7689df39d3514c223c8b0d12192db3e895685aed61"
+        },
+        {
+          "scene": "office",
+          "source_split": "test",
+          "raw_rows": 1080,
+          "receiver_points": 9,
+          "ap_columns": [
+            "AP1 RSS(dBm)",
+            "AP6 RSS(dBm)",
+            "AP7 RSS(dBm)"
+          ],
+          "x_range": [
+            -2.0,
+            4.0
+          ],
+          "y_range": [
+            -2.0,
+            4.0
+          ],
+          "nondetection_readings": 0,
+          "sha256": "6f21472c25d53b7e13470197aa35dade47d1cedb932dea6ec9a0cb56b23a0eef"
+        },
+        {
+          "scene": "apartment",
+          "source_split": "train",
+          "raw_rows": 9720,
+          "receiver_points": 81,
+          "ap_columns": [
+            "AP2 RSS(dBm)",
+            "AP3 RSS(dBm)",
+            "AP4 RSS(dBm)",
+            "AP5 RSS(dBm)"
+          ],
+          "x_range": [
+            0.0,
+            18.0
+          ],
+          "y_range": [
+            -1.0,
+            11.0
+          ],
+          "nondetection_readings": 256,
+          "sha256": "7319414fbb6aea66c27d06df6638c0eaceca7eabe84591103444140da644d63a"
+        },
+        {
+          "scene": "apartment",
+          "source_split": "test",
+          "raw_rows": 3480,
+          "receiver_points": 29,
+          "ap_columns": [
+            "AP2 RSS(dBm)",
+            "AP3 RSS(dBm)",
+            "AP4 RSS(dBm)",
+            "AP5 RSS(dBm)"
+          ],
+          "x_range": [
+            0.0,
+            18.0
+          ],
+          "y_range": [
+            -1.0,
+            11.0
+          ],
+          "nondetection_readings": 73,
+          "sha256": "ade355c12d3c4abed8446c75bd5f67e41cd393a8cb318d74b5ff87b0a4dcaec2"
+        }
+      ],
+      "aggregate_rows": 551,
+      "training_ready": false,
+      "blockers": [
+        "AP column IDs and coordinate list mapping need verification",
+        "Radio settings and building wall geometry are not verified",
+        "Source receiver splits are not independent-building splits"
+      ]
+    },
+    "mendeley-5ghz": {
+      "files": [
+        {
+          "file": "Final-ap-1 dataset.xlsx",
+          "measured_rows": 812,
+          "sha256": "058a1fea365dc542b13293e6e6c738bd2e77be0a614f718de01d9c0e4e41bae8",
+          "x_range": [
+            0.0,
+            31.2
+          ],
+          "y_range": [
+            0.0,
+            18.5
+          ]
+        },
+        {
+          "file": "Final-ap-2 dataset.xlsx",
+          "measured_rows": 816,
+          "sha256": "48a4d9e5d14851deb3a68a94eeb0f6fb2836e1fe8223373582ae003b8229094a",
+          "x_range": [
+            0.0,
+            31.2
+          ],
+          "y_range": [
+            0.0,
+            18.5
+          ]
+        }
+      ],
+      "total_rows": 1628,
+      "common_receiver_positions": 810,
+      "training_ready": false,
+      "blockers": [
+        "Only two fixed APs; hardware differences confound placement comparison",
+        "31.2 x 18.5 metre receiver span exceeds current model domain",
+        "Wall geometry, transmit power and gain need source verification"
+      ]
+    },
+    "sit-pointcloud-rssi": {
+      "raw_csv_rows": 1027,
+      "compiled_populated_cells": 1060,
+      "h5_shape": [
+        20,
+        28,
+        30
+      ],
+      "setups": 20,
+      "unique_ap_point_ids": 16,
+      "exact_raw_frequencies": [
+        "2417MHz",
+        "2457MHz",
+        "2462MHz"
+      ],
+      "point_clouds": [
+        {
+          "file": "data - point clouds/corridor_pcd_20250619_134851.ply",
+          "points": 163986,
+          "raw_axis_spans": {
+            "x": 497858.234375,
+            "y": 744878.5625,
+            "z": 422194.359375
+          },
+          "units": "unverified_per_file",
+          "sha256": "da6bc8fe6a6a433704bafcfc23559b92840e000c25e7ad2e78ccf17f2a863864"
+        },
+        {
+          "file": "data - point clouds/example_registration.ply",
+          "points": 312795,
+          "raw_axis_spans": {
+            "x": 32197.16986307174,
+            "y": 98537.1860319502,
+            "z": 8040.546383204982
+          },
+          "units": "unverified_per_file",
+          "sha256": "4c76682672700523ae8e9b7e7018b09b1e17e5fdcfcbf9d3cdb60ee2b27f7303"
+        },
+        {
+          "file": "data - point clouds/office_pcd_20250619_134824.ply",
+          "points": 148976,
+          "raw_axis_spans": {
+            "x": 712.5480651855469,
+            "y": 793.0497436523438,
+            "z": 343.60833740234375
+          },
+          "units": "unverified_per_file",
+          "sha256": "7810b05560c92e173b23d91c29133c9d33ca7efee7a38e6e2f6586294894d6e7"
+        }
+      ],
+      "sha256": "ed4d4c6ce7d595ed4983c1c881249efd1440aa1c18ac934cf75d2b24b3413c4c",
+      "training_ready": false,
+      "blockers": [
+        "Reconcile 1027 raw CSV rows with 1060 populated compiled cells",
+        "Verify per-file point-cloud units, outliers and raster registration",
+        "Recover wall materials/thickness and confirm antenna gain",
+        "Full scene exceeds 16 x 16 metre model domain"
+      ]
+    }
+  },
+  "scope": "Research and offline diagonal2 relative placement training. No runtime changes.",
+  "minimum_requested_bulk_dataset_bytes": 2000000000,
+  "large_dataset_candidates": [
+    {
+      "id": "espargos-0001",
+      "url": "https://espargos.net/datasets/data/espargos-0001/",
+      "origin": "real measured indoor Wi-Fi",
+      "bytes": 23944881070,
+      "license": "CC-BY-4.0 verified publisher API",
+      "files": [
+        {
+          "name": "espargos-0001-circle.tfrecords",
+          "bytes": 1757689644,
+          "checksum": {
+            "type": "MD5",
+            "value": "de2b22575fdebcc704a93003a1bb156c"
+          },
+          "url": "https://darus.uni-stuttgart.de/api/access/datafile/301224"
+        },
+        {
+          "name": "espargos-0001-diagonal1.tfrecords",
+          "bytes": 2695384331,
+          "checksum": {
+            "type": "MD5",
+            "value": "eee0e485add09831451653008ba2a51b"
+          },
+          "url": "https://darus.uni-stuttgart.de/api/access/datafile/301214"
+        },
+        {
+          "name": "espargos-0001-diagonal2.tfrecords",
+          "local_status": "MD5 verified, 95744 records parsed, 320 augmented relative placement cases prepared",
+          "bytes": 2896926208,
+          "checksum": {
+            "type": "MD5",
+            "value": "e5c69b241b1a40d7c028df1249e928d8"
+          },
+          "url": "https://darus.uni-stuttgart.de/api/access/datafile/301215"
+        },
+        {
+          "name": "espargos-0001-meanders_ns1_continued.tfrecords",
+          "bytes": 170619223,
+          "checksum": {
+            "type": "MD5",
+            "value": "a95465a61297cbf08b2c6223bb01c806"
+          },
+          "url": "https://darus.uni-stuttgart.de/api/access/datafile/301217"
+        },
+        {
+          "name": "espargos-0001-meanders_ns1.tfrecords",
+          "bytes": 1539173590,
+          "checksum": {
+            "type": "MD5",
+            "value": "e31f9f309d3b44fb03485ef12f5c3683"
+          },
+          "url": "https://darus.uni-stuttgart.de/api/access/datafile/301216"
+        },
+        {
+          "name": "espargos-0001-meanders_we1.tfrecords",
+          "bytes": 2547215802,
+          "checksum": {
+            "type": "MD5",
+            "value": "5d47ae8e69ba5650d16947d2643ae08c"
+          },
+          "url": "https://darus.uni-stuttgart.de/api/access/datafile/301218"
+        },
+        {
+          "name": "espargos-0001-randomwalk1.tfrecords",
+          "bytes": 5296033995,
+          "checksum": {
+            "type": "MD5",
+            "value": "94e9f5b1d0551514015bcdc856576079"
+          },
+          "url": "https://darus.uni-stuttgart.de/api/access/datafile/301219"
+        },
+        {
+          "name": "espargos-0001-randomwalk2.tfrecords",
+          "bytes": 4367718978,
+          "checksum": {
+            "type": "MD5",
+            "value": "d33c8c2a4849d9d827424cad3073727d"
+          },
+          "url": "https://darus.uni-stuttgart.de/api/access/datafile/301220"
+        },
+        {
+          "name": "espargos-0001-spiral1.tfrecords",
+          "bytes": 2345734439,
+          "checksum": {
+            "type": "MD5",
+            "value": "d7632e5244b732d0ceea7dc735990b9d"
+          },
+          "url": "https://darus.uni-stuttgart.de/api/access/datafile/301221"
+        },
+        {
+          "name": "espargos-0001-static_middle.tfrecords",
+          "bytes": 62541219,
+          "checksum": {
+            "type": "MD5",
+            "value": "e47ca0c69bdc87de2dccde80f0ef554b"
+          },
+          "url": "https://darus.uni-stuttgart.de/api/access/datafile/301222"
+        },
+        {
+          "name": "espargos-0001-static_middle_with_person_walking_nearby.tfrecords",
+          "bytes": 80513877,
+          "checksum": {
+            "type": "MD5",
+            "value": "d8e33580e25f6013672a5a321cd4e4a5"
+          },
+          "url": "https://darus.uni-stuttgart.de/api/access/datafile/301223"
+        },
+        {
+          "name": "espargos-0001-wobble_middle.tfrecords",
+          "bytes": 185324125,
+          "checksum": {
+            "type": "MD5",
+            "value": "5687e85bb6aa79773cd725725b1f9a0b"
+          },
+          "url": "https://darus.uni-stuttgart.de/api/access/datafile/301225"
+        },
+        {
+          "name": "spec.json",
+          "bytes": 5639,
+          "checksum": {
+            "type": "MD5",
+            "value": "b1b113ef5db710b6c0cf3731923a0d61"
+          },
+          "url": "https://darus.uni-stuttgart.de/api/access/datafile/301213"
+        }
+      ],
+      "bulk_downloaded": false,
+      "partial_download": "diagonal2 and spec.json only",
+      "relative_ranking_ready": true,
+      "training_ready": false,
+      "compatibility": "Position-tagged RSSI and CSI plus geometry reference; need scalar-power calibration, geometry/material recovery and candidate-label adaptation. Limited room diversity; 2.462 GHz only."
+    },
+    {
+      "id": "espargos-0005",
+      "url": "https://espargos.net/datasets/data/espargos-0005/",
+      "origin": "real measured indoor Wi-Fi",
+      "bytes": 61263944893,
+      "license": "CC-BY-4.0 verified publisher API",
+      "files": [
+        {
+          "name": "espargos-0005-heartshape-1.tfrecords",
+          "bytes": 824518296,
+          "checksum": {
+            "type": "MD5",
+            "value": "8b69d60e38158bb5ece6f1149be0fe14"
+          },
+          "url": "https://darus.uni-stuttgart.de/api/access/datafile/361220"
+        },
+        {
+          "name": "espargos-0005-heartshape-2.tfrecords",
+          "bytes": 907400130,
+          "checksum": {
+            "type": "MD5",
+            "value": "d13c2a43c7520b2cd8939f990b549acb"
+          },
+          "url": "https://darus.uni-stuttgart.de/api/access/datafile/361221"
+        },
+        {
+          "name": "espargos-0005-meanders-ne-sw-1.tfrecords",
+          "bytes": 5211532200,
+          "checksum": {
+            "type": "MD5",
+            "value": "2fc8f3d08ba233477e8edeb7bc308d4a"
+          },
+          "url": "https://darus.uni-stuttgart.de/api/access/datafile/361211"
+        },
+        {
+          "name": "espargos-0005-meanders-ne-sw-2.tfrecords",
+          "bytes": 7054646130,
+          "checksum": {
+            "type": "MD5",
+            "value": "1fc8145d6b4d34402bf67cef25d1b004"
+          },
+          "url": "https://darus.uni-stuttgart.de/api/access/datafile/361212"
+        },
+        {
+          "name": "espargos-0005-meanders-nw-se.tfrecords",
+          "bytes": 5659069878,
+          "checksum": {
+            "type": "MD5",
+            "value": "6f74c64c131f782844b3d8eba1319cc1"
+          },
+          "url": "https://darus.uni-stuttgart.de/api/access/datafile/361210"
+        },
+        {
+          "name": "espargos-0005-radial-1.tfrecords",
+          "bytes": 3784644360,
+          "checksum": {
+            "type": "MD5",
+            "value": "94a0d91351514a5fa4c071d128720f08"
+          },
+          "url": "https://darus.uni-stuttgart.de/api/access/datafile/361213"
+        },
+        {
+          "name": "espargos-0005-radial-2.tfrecords",
+          "bytes": 3138850428,
+          "checksum": {
+            "type": "MD5",
+            "value": "3060fb6ae08ac33d717a93f15e01d72e"
+          },
+          "url": "https://darus.uni-stuttgart.de/api/access/datafile/361214"
+        },
+        {
+          "name": "espargos-0005-randomwalk-1.tfrecords",
+          "bytes": 7485407580,
+          "checksum": {
+            "type": "MD5",
+            "value": "e54bb43a639ed94d289d127379de4ab0"
+          },
+          "url": "https://darus.uni-stuttgart.de/api/access/datafile/361216"
+        },
+        {
+          "name": "espargos-0005-randomwalk-2.tfrecords",
+          "bytes": 2579057376,
+          "checksum": {
+            "type": "MD5",
+            "value": "d7a054b57349b36e5415f4e55b18f521"
+          },
+          "url": "https://darus.uni-stuttgart.de/api/access/datafile/361217"
+        },
+        {
+          "name": "espargos-0005-randomwalk-3.tfrecords",
+          "bytes": 7237276872,
+          "checksum": {
+            "type": "MD5",
+            "value": "1ac4b3e3e331e6c733bf6124016516f6"
+          },
+          "url": "https://darus.uni-stuttgart.de/api/access/datafile/361218"
+        },
+        {
+          "name": "espargos-0005-randomwalk-4.tfrecords",
+          "bytes": 7065032856,
+          "checksum": {
+            "type": "MD5",
+            "value": "c0a57e92ce9b55caad6fb510e9acd011"
+          },
+          "url": "https://darus.uni-stuttgart.de/api/access/datafile/361219"
+        },
+        {
+          "name": "espargos-0005-spiral.tfrecords",
+          "bytes": 10316502042,
+          "checksum": {
+            "type": "MD5",
+            "value": "0b47cfcaf2c7dc354ec356b7b71f0757"
+          },
+          "url": "https://darus.uni-stuttgart.de/api/access/datafile/361215"
+        },
+        {
+          "name": "spec.json",
+          "bytes": 6745,
+          "checksum": {
+            "type": "MD5",
+            "value": "7bc5b1276cc294ba4035e93f0f470841"
+          },
+          "url": "https://darus.uni-stuttgart.de/api/access/datafile/362481"
+        }
+      ],
+      "bulk_downloaded": false,
+      "training_ready": false,
+      "compatibility": "Position-tagged RSSI and CSI plus geometry reference; need scalar-power calibration, geometry/material recovery and candidate-label adaptation. Limited room diversity; 2.462 GHz only."
+    },
+    {
+      "id": "deepfirp-v2",
+      "url": "https://zenodo.org/records/8092621",
+      "origin": "simulated or algorithm-generated",
+      "bytes": 2505299057,
+      "license": null,
+      "files": [
+        {
+          "name": "DataSet5GHz.7z",
+          "bytes": 2505299057,
+          "checksum": "md5:8933b8843c6b090ce5fcf6d60f09fd9b",
+          "url": "https://zenodo.org/api/records/8092621/files/DataSet5GHz.7z/content"
+        }
+      ],
+      "bulk_downloaded": false,
+      "training_ready": false,
+      "compatibility": "5 GHz indoor data; 20 x 20 metre scenes exceed model canvas; isolate single-AP records, verify label definition, user-density maps and material metadata. Possible dataset lineage overlap; never treat as independent measured observations."
+    },
+    {
+      "id": "automated-wlan-design",
+      "url": "https://zenodo.org/records/10564913",
+      "origin": "simulated or algorithm-generated",
+      "bytes": 4332616275,
+      "license": {
+        "id": "mit-license"
+      },
+      "files": [
+        {
+          "name": "Users-and-APsOpti-f3.0.rar",
+          "bytes": 4332616275,
+          "checksum": "md5:b70b0d3f202bf57561ea7fa0b7da2343",
+          "url": "https://zenodo.org/api/records/10564913/files/Users-and-APsOpti-f3.0.rar/content"
+        }
+      ],
+      "bulk_downloaded": false,
+      "training_ready": false,
+      "compatibility": "5 GHz indoor data; 20 x 20 metre scenes exceed model canvas; isolate single-AP records, verify label definition, user-density maps and material metadata. Possible dataset lineage overlap; never treat as independent measured observations."
+    },
+    {
+      "id": "caez-wifi-office-2weeks",
+      "url": "https://iip.ethz.ch/datasets/caez.html",
+      "download_url": "https://iis-people.ee.ethz.ch/~iisdatasets/iip/caez/wifi/caez-wifi-office-2weeks.tar.zst",
+      "origin": "real measured indoor Wi-Fi CSI",
+      "bytes": 10733216226,
+      "size_verification": "HTTP HEAD Content-Length, 2026-12-17",
+      "license": "CAEZ Dataset License v1.0; original redistribution prohibited",
+      "bulk_downloaded": false,
+      "training_ready": false,
+      "compatibility": "Two-room geometry and position logs; CSI and absolute-power calibration required. Temporal repetition is not more buildings."
+    },
+    {
+      "id": "wi3r",
+      "url": "https://www.qualcomm.com/developer/software/wireless-indoor-simulations-dataset/downloads",
+      "download_url": "https://softwarecenter.qualcomm.com/api/download/software/dataset/AIDataset/Wireless_Indoor_Simulations/Wi3R/Wi3R.zip",
+      "origin": "simulated indoor",
+      "bytes": 2929029996,
+      "size_verification": "HTTP HEAD Content-Length, 2026-12-17",
+      "bulk_downloaded": false,
+      "training_ready": false,
+      "compatibility": "5000 floor plans; 3.5 GHz mismatch; not a replacement for measured Wi-Fi labels."
+    },
+    {
+      "id": "wiptr",
+      "url": "https://www.qualcomm.com/developer/software/wireless-indoor-simulations-dataset/downloads",
+      "download_url": "https://softwarecenter.qualcomm.com/api/download/software/dataset/AIDataset/Wireless_Indoor_Simulations/WiPTR/WiPTR.zip",
+      "origin": "simulated indoor",
+      "bytes": 3576971916,
+      "size_verification": "HTTP HEAD Content-Length, 2026-12-17",
+      "bulk_downloaded": false,
+      "training_ready": false,
+      "compatibility": "12000 floor plans; sparse Tx choices, 3.5 GHz and scene-size mismatch. Check dataset rights separately from loader."
+    }
+  ]
+}

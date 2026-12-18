@@ -15,7 +15,23 @@ POST /recommend accepts a plan without a router. It encodes indoor geometry, fou
 
 POST /optimize provides a separate physics search for comparison. POST /predict calculates the signal map for any selected pin with a simple propagation formula. The displayed coverage always comes from physics. Without checkpoints/placement.pt the AI control stays disabled and /recommend returns 503 for an otherwise valid request.
 
-## Future experiments only
+## Experimental placement
+
+Open **Experimental placement** under Router settings. The geometry model uses distances, wall crossings, indoor receiver cells and the priority polygon. Enable **Adjust for band, power and gain** to try the radio model. Run **Try experimental geometry AI** again after changing the plan. These models ignore wall material and thickness for signal estimation. The radio adjustment extrapolates from fixed-radio measurements. Neither model has reached the 75% cross-dataset pass mark.
+
+With the UVIndoorLoc archive and research dependencies installed, run `python -m training.link_placement` to build the geometry weights. Run `python -m training.threshold_transfer` with the additional CampusRSSI and KAU data for evaluation and radio weights. See the [accuracy audit](docs/placement-accuracy-audit.md).
+
+## Compare measured locations
+
+Under Router settings, open **Compare measured locations** and choose **Rank survey CSV**. For a local demonstration on the default plan use `data/diagonal2-demo.csv`. This is a translated lab survey from Euchner and ten Brink's [ESPARGOS-0001](https://doi.org/10.18419/DARUS-4352), CC BY 4.0. Its signals describe the lab. The apartment is only the display background.
+
+Use a CSV headed `x,y,r1,r2,r3,r4`. The first two columns give the transmitter coordinates in metres from the plan's upper left. The next four are simultaneous negative signal readings from the same four fixed receivers in consistent order. Keep the radio settings fixed. Collect repeated samples at each of two or more legal grid centres such as (1.5, 1.5) and (3.5, 1.5). Keep samples within 36 cm of their centre. Omit incomplete rows. Choose a particular receiver to prioritize before loading, or leave all receivers equally weighted.
+
+The survey tool compares medians at measured sites using each receiver's relative signal ranks. It weights average rank at 50%, priority rank at 30% and weakest receiver rank at 20%. The heatmap and coverage statistics still use physics. POST /survey accepts a plan, samples as arrays of six numbers and optional priority_receiver from 1 to 4.
+
+Run `python -m training.check_survey` for the [evaluation protocol](docs/placement-accuracy-audit.md). Detailed results go to `logs/survey-check.json`.
+
+## Offline simulation experiments
 
 No training occurs on launch, setup, build or test. Run these only when ready to generate data and train.
 
