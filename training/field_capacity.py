@@ -2,21 +2,60 @@
 import json
 import os
 import sys
+import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 LOG = ROOT / "logs/field-capacity.json"
+JOURNAL = ROOT / "logs/field-capacity.jsonl"
 WIDTHS = (64, 2224)
 EPOCHS = 16
 BATCH = 2048
 SEED = 142
 
 
+def retry_permission_error(operation):
+    for attempt in range(10):
+        try:
+            return operation()
+        except PermissionError:
+            if attempt == 9:
+                raise
+            time.sleep(.2 * (attempt + 1))
+
+
+def append_progress(state, path=JOURNAL):
+    record = json.dumps(state, separators=(",", ":"))
+
+    def append():
+        with path.open("a", encoding="utf-8") as stream:
+            stream.write("\n" + record + "\n")
+
+    try:
+        retry_permission_error(append)
+    except OSError as exc:
+        # Reporting must never interrupt model optimization.
+        print(f"Progress journal unavailable: {exc}\n{record}", flush=True)
+
+
+def read_progress(journal=JOURNAL, legacy=LOG):
+    if journal.exists():
+        for line in reversed(journal.read_text(encoding="utf-8").splitlines()):
+            if line.strip():
+                try:
+                    return json.loads(line)
+                except json.JSONDecodeError:
+                    continue
+    if legacy.exists():
+        return json.loads(legacy.read_text())
+    return None
+
+
 def status():
-    if not LOG.exists():
+    state = retry_permission_error(read_progress)
+    if state is None:
         print("No capacity test recorded.")
         return
-    state = json.loads(LOG.read_text())
     label = state["status"]
     if label == "Running" and os.name == "nt":
         import ctypes
@@ -24,7 +63,7 @@ def status():
         if handle:
             ctypes.windll.kernel32.CloseHandle(handle)
         else:
-            label = "Process unavailable. Check logs/field-capacity.err"
+            label = "Process unavailable. Check logs/field-capacity*.err"
     print("ESPARGOS   /   MODEL SIZE TEST")
     print("-"*43)
     print(f"Status         {label}")
@@ -65,14 +104,14 @@ def metadata():
     return torch.tensor([a["location"][:2] for a in meta["antennas"]],dtype=torch.float32),meta["frequency"]/1e9
 
 
-def fit(data,rx,width,progress,epochs=EPOCHS):
+def fit(data,rx,width,progress,epochs=EPOCHS,model_factory=network,learning_rate=.001):
     xy,db = [torch.tensor(np.concatenate(v),dtype=torch.float32) for v in zip(*data)]
     x = field.encode_positions(xy,rx)
     y = (db+60)/10
     torch.manual_seed(SEED)
     rng = torch.Generator().manual_seed(SEED)
-    net = network(width)
-    opt = torch.optim.AdamW(net.parameters(),lr=.001)
+    net = model_factory(width)
+    opt = torch.optim.AdamW(net.parameters(),lr=learning_rate)
     schedule = torch.optim.lr_scheduler.CosineAnnealingLR(opt,epochs)
     for epoch in range(1,epochs+1):
         loss_sum = 0.
@@ -103,9 +142,7 @@ def run():
     LOG.parent.mkdir(exist_ok=True)
     def save(stage):
         state['stage'] = stage
-        tmp = LOG.with_suffix('.tmp')
-        tmp.write_text(json.dumps(state,indent=2))
-        tmp.replace(LOG)
+        append_progress(state)
     try:
         save("Reading survey metadata")
         rx,freq = metadata()
@@ -144,7 +181,7 @@ def run():
                     check.load_state_dict(torch.load(tmp,weights_only=True)["state"])
                     x = field.encode_positions(rx,rx)
                     torch.testing.assert_close(check(x),net(x))
-                    tmp.replace(dest)
+                    retry_permission_error(lambda: tmp.replace(dest))
                     entry['checkpoint'] = dest.name
         hits = [sum(v['exact'] for v in state['models'][w]['folds'].values()) for w in WIDTHS]
         state['difference'] = (hits[1]-hits[0])*100/1280

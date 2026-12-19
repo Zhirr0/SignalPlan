@@ -3,3 +3,5 @@ h5py==3.16.0
 openpyxl==3.1.5
 scipy==1.18.1
 lightgbm==4.6.0
+siren-pytorch==0.1.7
+einops==0.8.1
