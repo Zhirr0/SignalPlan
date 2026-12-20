@@ -3,7 +3,7 @@ import pytest
 from fastapi.testclient import TestClient
 from backend.simulation import feature_rows,baseline,inside,feasible
 from backend.model import PlacementCNN
-from backend.main import app
+from backend.research import app
 
 def plan():
     return {"width":12,"height":10,"boundary":[[0,0],[12,0],[12,10],[0,10]],
@@ -36,7 +36,7 @@ def test_survey_ranking_and_exclusions():
 
 
 import torch
-import backend.main as api
+import backend.research as api
 from backend.placement import encode
 from training.train import loss
 
@@ -51,10 +51,14 @@ def test_architecture_and_forward_only():
             assert torch.isfinite(loss(z,torch.zeros_like(z),torch.tensor(mask[None])))
 
 def test_live_physics(monkeypatch):
+    import backend.main as live
+    with TestClient(live.app) as client:
+        monkeypatch.setattr(live,"predictor",None)
+        assert client.post("/predict",json=plan()).status_code==200
+        assert client.post("/recommend",json=plan()).status_code==503
     with TestClient(app) as client:
         monkeypatch.setattr(api,"predictor",None)
         p=plan()
-        assert client.post("/predict",json=p).status_code==200
         p.pop("router")
         assert client.post("/recommend",json=p).status_code==503
         out=client.post("/optimize",json=p).json()
@@ -91,7 +95,7 @@ def test_radio_channels_and_no_router_leak():
 
 
 def test_experimental_geometry(monkeypatch):
-    import backend.main as api
+    import backend.research as api
     weights = np.zeros((7,2))
     weights[1] = -1
     weights[3:5] = -3

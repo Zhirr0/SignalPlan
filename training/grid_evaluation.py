@@ -9,7 +9,7 @@ from pathlib import Path
 import numpy as np
 from fastapi.testclient import TestClient
 
-import backend.main as api
+import backend.research as api
 from backend.link_model import coverage_scores
 from backend.model import WEIGHTS,load_predictor
 from backend.placement import CELLS,allowed

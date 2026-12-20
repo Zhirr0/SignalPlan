@@ -11,25 +11,23 @@ Use one command at a time. The frontend uses Next.js, SVG, Canvas and GSAP. Fast
 
 The current pin previews a possible location. Enter the actual floor dimensions and set power (10 to 30 dBm), band (2.4, 5 or 6 GHz) and gain (0 to 10 dBi). Draw walls with two clicks. Exclude a rectangle by clicking its opposite corners. The priority toggle uses the sample office area. JSON supports a custom priority polygon and excluded polygons, in metres from the top left. Image tracing needs manual scaling and wall entry.
 
-POST /recommend accepts a plan without a router. It encodes indoor geometry, four wall materials, thickness, the allowed area, priority, transmit power, frequency and antenna gain into 11 channels. A single CPU forward pass ranks 256 one-metre cells. The decoder drops illegal positions, selects the best remaining cell and up to two alternatives at least two metres apart. A score is a ranking value. The model does not need a proposed router coordinate. Maximum plan size is 16 by 16 metres.
+Spatial Mixture V10 is the only placement engine. Install the eight verified weights from the private Drive ZIP before starting the server.
 
-POST /optimize provides a separate physics search for comparison. POST /predict calculates the signal map for any selected pin with a simple propagation formula. The displayed coverage always comes from physics. Without checkpoints/placement.pt the AI control stays disabled and /recommend returns 503 for an otherwise valid request.
+    .\.venv\Scripts\python.exe -m scripts.install_v10 "E:\system-design-lab\vq0.zip"
 
-## Experimental placement
+Keep checkpoints, the archive and the private notebook outside Git. The backend checks all eight hashes on startup. If the set is missing or incompatible, AI placement is disabled. Check GET /health for readiness.
 
-Open **Experimental placement** under Router settings. The geometry model uses distances, wall crossings, indoor receiver cells and the priority polygon. Enable **Adjust for band, power and gain** to try the radio model. Run **Try experimental geometry AI** again after changing the plan. These models ignore wall material and thickness for signal estimation. The radio adjustment extrapolates from fixed-radio measurements. Neither model has reached the 75% cross-dataset pass mark.
+Uploading through **Trace an image** clears the sample and detects long horizontal and vertical wall strokes locally in the browser. Orange lines are included in V10 recommendation requests. Set the actual width and height in metres, check the mapped segments, and use Draw wall or Remove wall to correct them. Detection assumes a clean, upright floor plan with dark wall strokes. It cannot infer real dimensions or materials. Detected walls use the selected material.
 
-With the UVIndoorLoc archive and research dependencies installed, run `python -m training.link_placement` to build the geometry weights. Run `python -m training.threshold_transfer` with the additional CampusRSSI and KAU data for evaluation and radio weights. See the [accuracy audit](docs/placement-accuracy-audit.md).
+Run the detector regressions with npm.cmd --prefix frontend run test:walls.
 
-## Compare measured locations
+POST /recommend ranks legal one-metre cells over a 16 by 16 receiver grid and returns up to three positions at least two metres apart. A new plan has no held-out survey identity. At 2.4 GHz the editor averages four Campus forecasts and their calibration factors before applying the V10 decision rule. At 5 GHz it averages the three UV and one KAU forecasts. The 6 GHz option reuses the 5 GHz models. These are deployment assumptions. POST /predict uses physics to draw the map. Power and gain affect that map only.
 
-Under Router settings, open **Compare measured locations** and choose **Rank survey CSV**. For a local demonstration on the default plan use `data/diagonal2-demo.csv`. This is a translated lab survey from Euchner and ten Brink's [ESPARGOS-0001](https://doi.org/10.18419/DARUS-4352), CC BY 4.0. Its signals describe the lab. The apartment is only the display background.
+## V10 survey benchmark
 
-Use a CSV headed `x,y,r1,r2,r3,r4`. The first two columns give the transmitter coordinates in metres from the plan's upper left. The next four are simultaneous negative signal readings from the same four fixed receivers in consistent order. Keep the radio settings fixed. Collect repeated samples at each of two or more legal grid centres such as (1.5, 1.5) and (3.5, 1.5). Keep samples within 36 cm of their centre. Omit incomplete rows. Choose a particular receiver to prioritize before loading, or leave all receivers equally weighted.
+Open **V10 survey benchmark** and choose **Run benchmark**. POST /benchmark reads the checksum-verified measurement payload in data/mixture_v10/SignalPlan-Mixture-v10.ipynb without running notebook code. Each of eight locations uses the checkpoint trained without it. First-choice picks are scored against measured coverage, including ties. The development result was 158/208 (76.0%). This reused benchmark does not establish accuracy on new editor plans.
 
-The survey tool compares medians at measured sites using each receiver's relative signal ranks. It weights average rank at 50%, priority rank at 30% and weakest receiver rank at 20%. The heatmap and coverage statistics still use physics. POST /survey accepts a plan, samples as arrays of six numbers and optional priority_receiver from 1 to 4.
-
-Run `python -m training.check_survey` for the [evaluation protocol](docs/placement-accuracy-audit.md). Detailed results go to `logs/survey-check.json`.
+The old survey, geometry, physics search and CNN routes are isolated in backend/research.py for offline tests. The development server does not expose them.
 
 ## Offline simulation experiments
 

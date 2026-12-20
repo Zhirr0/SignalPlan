@@ -1,0 +1,144 @@
+{
+  "name": "Garden Flat",
+  "width": 12,
+  "height": 9,
+  "boundary": [
+    [
+      0,
+      0
+    ],
+    [
+      12,
+      0
+    ],
+    [
+      12,
+      9
+    ],
+    [
+      0,
+      9
+    ]
+  ],
+  "walls": [
+    {
+      "a": [
+        4,
+        0
+      ],
+      "b": [
+        4,
+        3.5
+      ],
+      "material": "brick",
+      "thickness": 0.15
+    },
+    {
+      "a": [
+        8,
+        0
+      ],
+      "b": [
+        8,
+        3.5
+      ],
+      "material": "brick",
+      "thickness": 0.15
+    },
+    {
+      "a": [
+        0,
+        3.5
+      ],
+      "b": [
+        2.5,
+        3.5
+      ],
+      "material": "brick",
+      "thickness": 0.15
+    },
+    {
+      "a": [
+        3.5,
+        3.5
+      ],
+      "b": [
+        5.5,
+        3.5
+      ],
+      "material": "brick",
+      "thickness": 0.15
+    },
+    {
+      "a": [
+        6.5,
+        3.5
+      ],
+      "b": [
+        8.5,
+        3.5
+      ],
+      "material": "brick",
+      "thickness": 0.15
+    },
+    {
+      "a": [
+        9.5,
+        3.5
+      ],
+      "b": [
+        12,
+        3.5
+      ],
+      "material": "brick",
+      "thickness": 0.15
+    },
+    {
+      "a": [
+        8,
+        5
+      ],
+      "b": [
+        8,
+        5.6
+      ],
+      "material": "brick",
+      "thickness": 0.15
+    },
+    {
+      "a": [
+        8,
+        6.6
+      ],
+      "b": [
+        8,
+        9
+      ],
+      "material": "brick",
+      "thickness": 0.15
+    },
+    {
+      "a": [
+        8,
+        5
+      ],
+      "b": [
+        12,
+        5
+      ],
+      "material": "brick",
+      "thickness": 0.15
+    }
+  ],
+  "excluded": [],
+  "priority": [],
+  "router": [
+    1.5,
+    7.5
+  ],
+  "frequency": 5,
+  "tx_power": 20,
+  "gain": 3,
+  "size": 32,
+  "method": "physics"
+}

@@ -5,6 +5,7 @@ __pycache__/
 .pytest_cache/
 *.pyc
 checkpoints/*.pt
+checkpoints/mixture-v10/*.pt
 data/*.npz
 # Raw datasets, extracted measurements and prepared training files stay local.
 data/**
